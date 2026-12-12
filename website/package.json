@@ -33,6 +33,6 @@
     "remark-code-import": "1.2.0",
     "remark-gfm": "4.0.1",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   }
 }
