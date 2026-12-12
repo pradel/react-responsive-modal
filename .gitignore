@@ -4,6 +4,7 @@ node_modules
 .cache
 dist
 coverage
+*.tsbuildinfo
 .next
 out
 .yarn/*
