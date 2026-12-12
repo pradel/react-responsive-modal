@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { vitest } from 'vite-plus/test';
 
 if (typeof window !== 'undefined') {

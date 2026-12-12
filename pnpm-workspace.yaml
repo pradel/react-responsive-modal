@@ -7,17 +7,10 @@ allowBuilds:
   cypress: true
   sharp: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@0.3.3
-  vitest: 4.1.11
-  vite-plus: 0.3.3
-  '@vitest/coverage-istanbul': 4.1.11
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vitest: 5.1.2
+  vite-plus: 1.10.0
+  '@vitest/coverage-istanbul': 5.1.2
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
