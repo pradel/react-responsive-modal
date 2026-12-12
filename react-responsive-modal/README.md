@@ -36,6 +36,7 @@ Or with yarn: `yarn add react-responsive-modal`
 ```javascript
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
+
 import 'react-responsive-modal/styles.css';
 import { Modal } from 'react-responsive-modal';
 

@@ -8,16 +8,16 @@
     "format": "vp fmt"
   },
   "devDependencies": {
-    "@types/node": "^26.6.2",
+    "@types/node": "^26.6.12",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.10.0",
+      "version": "26.15.0",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.5.1"
+  "packageManager": "pnpm@12.29.0"
 }
