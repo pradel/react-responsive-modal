@@ -29,6 +29,35 @@ const restoreScrollBarWidth = () => {
 };
 
 describe('modal', () => {
+  it('closes when CSS disables the exit animation', () => {
+    const props = {
+      onClose: vitest.fn(),
+      onAnimationEnd: vitest.fn(),
+    };
+    const stylesheet = document.createElement('style');
+    stylesheet.textContent =
+      '.noExitAnimation { animation-name: none !important; }';
+    document.head.appendChild(stylesheet);
+
+    try {
+      const { queryByTestId, rerender } = render(<Modal {...props} open />);
+
+      expect(queryByTestId('modal')).not.toBeNull();
+      rerender(
+        <Modal
+          {...props}
+          open={false}
+          classNames={{ modal: 'noExitAnimation' }}
+        />,
+      );
+
+      expect(queryByTestId('modal')).toBeNull();
+    } finally {
+      stylesheet.remove();
+    }
+    expect(props.onAnimationEnd).not.toHaveBeenCalled();
+  });
+
   describe('overlay', () => {
     it('should call onClose when click on the overlay', () => {
       const onClose = vitest.fn();

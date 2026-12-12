@@ -288,6 +288,19 @@ export const Modal = React.forwardRef(
       }
     }, [open]);
 
+    useEffect(() => {
+      const dialog = refDialog.current;
+      if (
+        !open &&
+        showPortal &&
+        dialog &&
+        dialog.ownerDocument.defaultView?.getComputedStyle(dialog)
+          .animationName === 'none'
+      ) {
+        setShowPortal(false);
+      }
+    }, [open, showPortal]);
+
     const handleClickOverlay = (
       event: React.MouseEvent<HTMLDivElement, MouseEvent>,
     ) => {
