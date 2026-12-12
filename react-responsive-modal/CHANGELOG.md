@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.0.1](https://github.com/pradel/react-responsive-modal/compare/react-responsive-modal-v8.0.0...react-responsive-modal-v8.0.1) (2026-12-12)
+
+
+### Miscellaneous
+
+* **deps:** upgrade dependencies ([#591](https://github.com/pradel/react-responsive-modal/issues/591)) ([b5b7ff4](https://github.com/pradel/react-responsive-modal/commit/b5b7ff4bf8a9cc1bbb687a798f9c73b7ee049e31))
+
 ## [8.0.0](https://github.com/pradel/react-responsive-modal/compare/react-responsive-modal-v7.2.0...react-responsive-modal-v8.0.0) (2026-09-25)
 
 
