@@ -31,16 +31,30 @@ const restoreScrollBarWidth = () => {
 describe('modal', () => {
   it('closes when CSS disables the exit animation', () => {
     const props = {
-      styles: { modal: { animationName: 'none' } },
       onClose: vitest.fn(),
       onAnimationEnd: vitest.fn(),
     };
-    const { queryByTestId, rerender } = render(<Modal {...props} open />);
+    const stylesheet = document.createElement('style');
+    stylesheet.textContent =
+      '.noExitAnimation { animation-name: none !important; }';
+    document.head.appendChild(stylesheet);
 
-    expect(queryByTestId('modal')).not.toBeNull();
-    rerender(<Modal {...props} open={false} />);
+    try {
+      const { queryByTestId, rerender } = render(<Modal {...props} open />);
 
-    expect(queryByTestId('modal')).toBeNull();
+      expect(queryByTestId('modal')).not.toBeNull();
+      rerender(
+        <Modal
+          {...props}
+          open={false}
+          classNames={{ modal: 'noExitAnimation' }}
+        />,
+      );
+
+      expect(queryByTestId('modal')).toBeNull();
+    } finally {
+      stylesheet.remove();
+    }
     expect(props.onAnimationEnd).not.toHaveBeenCalled();
   });
 
