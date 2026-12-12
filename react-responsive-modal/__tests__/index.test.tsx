@@ -29,6 +29,21 @@ const restoreScrollBarWidth = () => {
 };
 
 describe('modal', () => {
+  it('closes when CSS disables the exit animation', () => {
+    const props = {
+      styles: { modal: { animationName: 'none' } },
+      onClose: vitest.fn(),
+      onAnimationEnd: vitest.fn(),
+    };
+    const { queryByTestId, rerender } = render(<Modal {...props} open />);
+
+    expect(queryByTestId('modal')).not.toBeNull();
+    rerender(<Modal {...props} open={false} />);
+
+    expect(queryByTestId('modal')).toBeNull();
+    expect(props.onAnimationEnd).not.toHaveBeenCalled();
+  });
+
   describe('overlay', () => {
     it('should call onClose when click on the overlay', () => {
       const onClose = vitest.fn();
