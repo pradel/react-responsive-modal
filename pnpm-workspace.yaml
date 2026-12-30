@@ -9,7 +9,7 @@ allowBuilds:
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vitest: 5.1.2
-  vite-plus: 1.10.0
+  vite-plus: 1.12.0
   '@vitest/coverage-istanbul': 5.1.2
 overrides:
   vite@*: 'catalog:'
